@@ -21,7 +21,9 @@ const base64encode = (input: ArrayBuffer) => {
 
 export const getCodeChallenge = async () => {
   const codeVerifier = generateRandomString(64)
+  console.log(codeVerifier);
   window.localStorage.setItem('code_verifier', codeVerifier);
+  
   const digest = await sha256(codeVerifier)
   return base64encode(digest)
 }
